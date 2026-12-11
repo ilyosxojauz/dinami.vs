@@ -42,10 +42,10 @@ export function ReelTransport({track, previous, next}: {track: string; previous:
 
   return (
     <div className="reel-transport">
-      <button type="button" aria-label={previous} aria-controls={track} disabled={!position.previous} onClick={() => advance(-1)}>
+      <button type="button" className="studio-icon-button" aria-label={previous} aria-controls={track} disabled={!position.previous} onClick={() => advance(-1)}>
         <ArrowLeft size={19} aria-hidden="true" />
       </button>
-      <button type="button" aria-label={next} aria-controls={track} disabled={!position.next} onClick={() => advance(1)}>
+      <button type="button" className="studio-icon-button" aria-label={next} aria-controls={track} disabled={!position.next} onClick={() => advance(1)}>
         <ArrowRight size={19} aria-hidden="true" />
       </button>
     </div>

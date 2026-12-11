@@ -5,7 +5,7 @@ import {processStages, siteCopyFields, type SiteCopyField} from '@/data/editable
 import {faqIds, faqItems, isFaqId, type FaqId} from '@/data/faq';
 import {isInstagramProfile, isReelUrl} from '@/data/instagram';
 import {publicRoutes, type PublicPage} from '@/data/routes';
-import {studio, type Price, type ProductionStage, type StudioData} from '@/data/site';
+import {getLocalReelCover, studio, type Price, type ProductionStage, type StudioData} from '@/data/site';
 import type {Locale} from '@/i18n/locales';
 import {messages} from '@/i18n/messages';
 import {openDatabase} from './sqlite';
@@ -35,6 +35,7 @@ export const getPublicStudio = cache(async (locale: Locale = 'en'): Promise<Publ
   const db = openDatabase({readOnly: true});
   if (!db) return {
     ...studio, faqIds, faqAnswers: {},
+    portfolio: studio.portfolio.map(reel => ({...reel, cover: getLocalReelCover(reel.url)})),
     prices: studio.prices.map(price => ({...price, id: price.kind === 'video' ? `video-${price.quantity}` : price.kind})),
     services: studio.productionStages.map(id => ({id, ...messages[locale].stages[id]}))
   };
@@ -46,7 +47,7 @@ export const getPublicStudio = cache(async (locale: Locale = 'en'): Promise<Publ
       WHERE p.visible = 1 AND p.archived = 0 ORDER BY p.sort_order
     `).all(locale).flatMap(({id, url, cover_key, title, description}) =>
       typeof id === 'string' && isReelUrl(url) ? [{
-        id, url, cover: typeof cover_key === 'string' ? '/media/covers/' + cover_key : undefined,
+        id, url, cover: typeof cover_key === 'string' ? '/media/covers/' + cover_key : getLocalReelCover(url),
         title: typeof title === 'string' ? title : undefined,
         description: typeof description === 'string' ? description : undefined
       }] : []

@@ -3,6 +3,17 @@ import type {ProductionStage} from '@/data/site';
 import type {Locale} from './locales';
 
 const en = {
+  studio: {
+    contactButton: "Contact",
+    reelsTitle: "In Reel format",
+    videoProduction: "Video production",
+    processTitle: "How we work",
+    processIntro: "Four stages of full-cycle production.",
+    worksIntro: "Explore DINAMI.VS’s work. Each Reel opens on Instagram.",
+    recommended: "Recommended",
+    previousPackage: "Previous package",
+    nextPackage: "Next package"
+  },
   hud: {
     pageMissing: "Page not found",
     timeline: "Edit timeline",
@@ -176,6 +187,17 @@ type Messages = typeof en & {
 };
 
 const uz = {
+  studio: {
+    contactButton: "Bog‘lanish",
+    reelsTitle: "Reels formatida",
+    videoProduction: "Video ishlab chiqarish",
+    processTitle: "Qanday ishlaymiz",
+    processIntro: "To‘liq video ishlab chiqarishning to‘rt bosqichi.",
+    worksIntro: "DINAMI.VS ishlarini ko‘ring. Har bir Reel Instagramda ochiladi.",
+    recommended: "Tavsiya etiladi",
+    previousPackage: "Oldingi paket",
+    nextPackage: "Keyingi paket"
+  },
   hud: {
     pageMissing: "Sahifa topilmadi",
     timeline: "Montaj shkalasi",
@@ -254,7 +276,7 @@ const uz = {
     noPublishedItems: "Bu yerda hozircha hech narsa e’lon qilinmagan.",
     homeTitle: "DINAMI.VS",
     summary: "Brendlar uchun to‘liq video ishlab chiqarish: ilk g‘oyadan yakuniy montajgacha.",
-    viewWorks: "Ishlarimizni ko‘ring",
+    viewWorks: "Ishlarni ko‘rish",
     viewPricing: "Narxlarni ko‘ring",
     viewProcess: "Jarayonni ko‘ring",
     viewAbout: "Studiya haqida",
@@ -343,6 +365,17 @@ const uz = {
 } satisfies Messages;
 
 const ru = {
+  studio: {
+    contactButton: "Связаться",
+    reelsTitle: "В формате Reels",
+    videoProduction: "Видеопроизводство",
+    processTitle: "Как мы работаем",
+    processIntro: "Четыре этапа полного цикла видеопроизводства.",
+    worksIntro: "Посмотрите работы DINAMI.VS. Каждый ролик открывается в Instagram.",
+    recommended: "Рекомендуем",
+    previousPackage: "Предыдущий пакет",
+    nextPackage: "Следующий пакет"
+  },
   hud: {
     pageMissing: "Страница не найдена",
     timeline: "Шкала монтажа",

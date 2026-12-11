@@ -40,3 +40,10 @@ export const studio: StudioData = {
     {kind: 'instagram', amount: 500}
   ]
 };
+
+const localReelCovers = new Set([...studio.portfolio.map(({id}) => id), 'DgX5m4uttzc']);
+
+export function getLocalReelCover(url: StudioData['portfolio'][number]['url']) {
+  const id = url.split('/')[4];
+  return localReelCovers.has(id) ? `/images/reels/${id}.jpg` : undefined;
+}

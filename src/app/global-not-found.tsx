@@ -1,5 +1,5 @@
 import {getLocale, getTranslations} from 'next-intl/server';
-import {Link} from '@/i18n/navigation';
+import Link from 'next/link';
 import {restoreTheme} from '@/data/viewfinder';
 import './globals.css';
 
@@ -13,7 +13,7 @@ export default async function GlobalNotFound() {
         <main>
           <h1>404</h1>
           <p>{t('hud.pageMissing')}</p>
-          <Link href="/">{t('nav.home')}</Link>
+          <Link href={`/${locale}`}>{t('nav.home')}</Link>
         </main>
       </body>
     </html>

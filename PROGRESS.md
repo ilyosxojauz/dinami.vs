@@ -100,7 +100,25 @@ Hero asset generated with the built-in ImageGen tool.
 - Inspected rendered Home, Works, the homepage filmstrip, and BOOT in Chromium. All 24 localized routes passed heading and horizontal overflow checks at 390, 768, 1024, and 1440 px. Browser checks covered BOOT Skip and session memory, reduced motion, mobile menu Escape and focus return, persistent theme switching, FAQ, Reel controls, a native touch swipe, and desktop pointer movement.
 - Passed admin regression checks against an isolated database for sign-in, protected routes, pricing edits, Reel updates, cover upload and removal, archive and restore, localized public content updates, and logout revocation. A read-only check of the existing SQLite database reported healthy integrity, five published Reels, and the four approved prices.
 
+## Full public website redesign
+
+- Reviewed the Zubayr.uz section order, full-height opening, compact navigation, media aspect ratios, typography, responsive breakpoints, and viewport-triggered motion. Applied those principles to the DINAMI.VS palette, content, and original layout.
+- Rebuilt Home as a continuous page with a static hero, studio statistics, featured work, a vertical Reel strip, service marquee and list, pricing, four production steps, studio and team details, FAQ, and contact CTA. The seven standalone pages share the new typography and layout.
+- Copied the supplied `public/visuals/image.png` to `public/image.png` with an identical SHA-256 hash. The new hero uses the original PNG with responsive crops and CSS scrims.
+- Built a CSS-perspective pricing carousel with Growth active initially, arrow and keyboard controls, touch swipes, and reduced-motion handling. Every package passes its CMS offer ID to the local contact form. Retained the brief fields, browser validation, draft and clipboard flow, and Instagram handoff.
+- Preserved UZ, RU, and EN navigation, the default locale redirect, theme persistence, metadata and CMS content. The public portfolio displays all six published CMS entries, including the original five URLs. Each card opens its Reel directly. Verified the canonical URLs and DINAMI.VS ownership metadata for all six public Instagram thumbnails and bundled the JPEGs as local covers. CMS uploads take priority. New entries without a cover use a neutral placeholder.
+- Removed the modal BOOT and fixed playback decorations from the public layout so the hero and navigation are immediately available. Kept the static prototype and its assets.
+- Fixed horizontal overflow caused by screen-reader text escaping the Reel strip. Fixed the global 404 home link outside the locale provider and supplied a branded favicon for the browser's default icon request.
+
+### Verification
+
+- Passed `npm run typecheck`, `npm run lint`, `npm run build`, and `npm run prototype:build`. One Windows sandbox build stopped at TypeScript worker startup with `spawn EPERM`. The approved retry completed.
+- Confirmed SQLite integrity. All 24 public routes also rendered against an absent database with the five canonical Reel covers from the checked-in content.
+- Captured and compared desktop (1440 px) and mobile (390 px) screenshots of the reference and the redesign.
+- Passed Chromium layout and metadata checks on all 24 localized routes at 320, 390, 768, 1024, and 1440 px. Verified six live Reel destinations and covers, desktop and touch carousel controls, all nine localized package preselections, required-field validation, brief generation and clipboard, theme and locale persistence, mobile menu focus return, FAQ, Reel scrolling, reduced motion, and the default-locale and admin redirects.
+- Verified localized nested 404 pages, the favicon response, and a clean console in the final interaction checks. Production build tested on localhost.
+
 ## Later phases
 
 - Production still requires PostgreSQL repositories, migrations, persistent object storage for images, and hosting configuration.
-- Phase 6 is reserved for the rotating 3D pricing carousel, floating 3D Reels gallery, and additional lightweight 3D interactions.
+- The floating 3D Reels gallery and any further lightweight 3D interactions remain in later phases.
