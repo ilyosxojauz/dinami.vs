@@ -1,24 +1,6 @@
-'use client';
-
-import {motion, useMotionValue, useReducedMotion, useSpring} from 'motion/react';
-import {viewfinder} from '@/data/viewfinder';
-
-export function ViewfinderEmblem() {
-  const reduce = useReducedMotion();
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, {stiffness: 150, damping: 24});
-  const springY = useSpring(y, {stiffness: 150, damping: 24});
-
+export function ViewfinderEmblem({brand}: {brand: string}) {
   return (
-    <div className="hud-optics" aria-hidden="true"
-      onPointerMove={event => {
-        if (reduce || event.pointerType !== 'mouse') return;
-        const box = event.currentTarget.getBoundingClientRect();
-        x.set(((event.clientX - box.left) / box.width - 0.5) * 26);
-        y.set(((event.clientY - box.top) / box.height - 0.5) * 22);
-      }}
-      onPointerLeave={() => {x.set(0); y.set(0);}}>
+    <div className="hud-optics" data-depth-surface="emblem" aria-hidden="true">
       <div className="hud-optics-field">
         <div className="hud-optics-ring hud-optics-ring--outer" />
         <div className="hud-optics-ring hud-optics-ring--middle" />
@@ -29,11 +11,8 @@ export function ViewfinderEmblem() {
         <span className="hud-optics-mark hud-optics-mark--right">+</span>
         <span className="hud-optics-mark hud-optics-mark--bottom">+</span>
         <span className="hud-optics-mark hud-optics-mark--left">+</span>
-        <motion.div className="hud-optics-logo" style={{x: reduce ? 0 : springX, y: reduce ? 0 : springY}}>
-          <span className="hud-optics-disc" />
-          <span className="hud-optics-word">{viewfinder.monogram}<i /></span>
-        </motion.div>
       </div>
+      <span className="hud-optics-word">{brand}</span>
     </div>
   );
 }

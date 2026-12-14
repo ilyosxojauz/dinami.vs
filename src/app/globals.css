@@ -8,6 +8,10 @@
   --color-graphite: #232429;
   --color-ultramarine: #213DA0;
   --color-paper: #E4E5EB;
+  --color-hud-charcoal: #1E2023;
+  --color-hud-cobalt: #15429E;
+  --color-hud-paper: #F2F4F7;
+  --font-hud-display: Oswald, "Bahnschrift Condensed", Bahnschrift, "Arial Narrow", "DejaVu Sans Condensed", Arial, sans-serif;
   --font-display: "Helvetica Neue 93 Black Extended", "Helvetica Black Extended", "Helvetica Neue 95 Black", "Archivo Black", "Arial Black", "DejaVu Sans", Arial, sans-serif;
   --font-sans: Inter, "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
   --font-mono: "JetBrains Mono", "IBM Plex Mono", "Space Mono", Consolas, "DejaVu Sans Mono", monospace;

@@ -5,11 +5,35 @@ import {useLocale, useTranslations} from 'next-intl';
 import {useSearchParams} from 'next/navigation';
 import {Suspense, useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {publicPages, publicRoutes} from '@/data/routes';
+import {viewfinder} from '@/data/viewfinder';
 import {Link, usePathname} from '@/i18n/navigation';
 
 const languages = {uz: 'O‘zbekcha', ru: 'Русский', en: 'English'} as const;
 const languageOrder = ['uz', 'ru', 'en'] as const;
-const primaryLinks = [{page: 'works', hash: 'work'}, {page: 'services', hash: 'services'}, {page: 'about', hash: 'studio'}] as const;
+const primaryLinks = [
+  {page: 'works', hash: 'work'}, {page: 'services', hash: 'services'},
+  {page: 'process', hash: 'process'}, {page: 'pricing', hash: 'pricing'},
+  {page: 'about', hash: 'studio'}, {page: 'contact', hash: 'brief'}
+] as const;
+const tashkentClock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: viewfinder.timeZone, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+});
+
+function SystemClock() {
+  const t = useTranslations('hud');
+  const [time, setTime] = useState('--:--:--');
+
+  useEffect(() => {
+    const update = () => setTime(tashkentClock.format(new Date()));
+    update();
+    const interval = window.setInterval(update, 1000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  return <time className="hud-clock" aria-label={`${t('clock')} ${time}`}>
+    <span>SYS.TIME · TAS</span> <b>{time}</b> <span>UTC{viewfinder.utcOffset}</span>
+  </time>;
+}
 
 function subscribeToHash(listener: () => void) {
   window.addEventListener('hashchange', listener);
@@ -46,7 +70,7 @@ export function LanguageSelector(props: {className?: string; onChoose?: () => vo
 }
 
 function ThemeToggle() {
-  const t = useTranslations('ui');
+  const t = useTranslations();
 
   function toggleTheme() {
     const root = document.documentElement;
@@ -59,58 +83,52 @@ function ThemeToggle() {
     }
   }
 
-  return <button className="studio-icon-button studio-theme" type="button" onClick={toggleTheme} aria-label={t('toggleTheme')}>
-    <Sun className="studio-dark-icon" size={17} aria-hidden="true" />
-    <Moon className="studio-light-icon" size={17} aria-hidden="true" />
+  return <button className="studio-icon-button studio-theme" type="button" onClick={toggleTheme} aria-label={t('ui.toggleTheme')}>
+    <span className="studio-dark-icon"><Moon size={14} aria-hidden="true" /><span>{t('hud.dark')}</span></span>
+    <span className="studio-light-icon"><Sun size={14} aria-hidden="true" /><span>{t('hud.light')}</span></span>
   </button>;
 }
 
-export function SiteNavigation({brand}: {brand: string}) {
+export function SiteNavigation({brand, contactLabel}: {brand: string; contactLabel: string}) {
   const pathname = usePathname();
   const t = useTranslations();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const onHome = pathname === '/';
 
   useEffect(() => {
-    const desktop = matchMedia('(min-width: 921px)');
+    const desktop = matchMedia('(min-width: 1081px)');
     const closeOnDesktop = (event: MediaQueryListEvent) => {
       if (event.matches) dialog.current?.close();
     };
-    const update = () => setScrolled(window.scrollY > 24);
     desktop.addEventListener('change', closeOnDesktop);
-    window.addEventListener('scroll', update, {passive: true});
-    update();
-    return () => {
-      desktop.removeEventListener('change', closeOnDesktop);
-      window.removeEventListener('scroll', update);
-    };
+    return () => desktop.removeEventListener('change', closeOnDesktop);
   }, []);
 
   function closeMenu() {
     dialog.current?.close();
   }
 
-  const contact = <>{t('studio.contactButton')} <ArrowUpRight size={15} aria-hidden="true" /></>;
+  const contact = <>{contactLabel} <ArrowUpRight size={14} aria-hidden="true" /></>;
 
   return (
-    <header className="studio-header" data-solid={!onHome || scrolled}>
+    <header className="studio-header">
       <div className="studio-container studio-header-inner">
-        <Link href="/" className="studio-brand">{brand}</Link>
+        <Link href="/" className="studio-brand"><span className="hud-brand-mark" aria-hidden="true" />{brand}</Link>
         <nav className="studio-site-links" aria-label={t('ui.navigation')}>
           {primaryLinks.map(({page, hash}) => onHome ? (
             <a key={page} href={`#${hash}`}>{t(`nav.${page}`)}</a>
           ) : (
-            <Link key={page} href={{pathname: '/', hash}} aria-current={pathname === publicRoutes[page] ? 'page' : undefined}>
+            <Link key={page} href={publicRoutes[page]} aria-current={pathname === publicRoutes[page] ? 'page' : undefined}>
               {t(`nav.${page}`)}
             </Link>
           ))}
         </nav>
+        <SystemClock />
         <div className="studio-header-controls">
-          <ThemeToggle />
           <LanguageSelector className="studio-header-languages" />
+          <ThemeToggle />
           {onHome ? <a className="hud-button studio-header-cta" href="#brief">{contact}</a>
             : <Link className="hud-button studio-header-cta" href="/contact">{contact}</Link>}
           <button className="studio-icon-button studio-menu-toggle" type="button" ref={menuButton}
@@ -126,7 +144,7 @@ export function SiteNavigation({brand}: {brand: string}) {
           menuButton.current?.focus({preventScroll: true});
         }}>
         <div className="studio-menu-top">
-          <Link href="/" className="studio-brand" onClick={closeMenu}>{brand}</Link>
+          <Link href="/" className="studio-brand" onClick={closeMenu}><span className="hud-brand-mark" aria-hidden="true" />{brand}</Link>
           <button className="studio-icon-button" type="button" onClick={closeMenu} aria-label={t('ui.closeMenu')}>
             <X size={23} aria-hidden="true" />
           </button>

@@ -4,15 +4,17 @@ import {notFound} from 'next/navigation';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import type {ReactNode} from 'react';
+import {EditTimeline} from '@/components/edit-timeline';
 import {PublicMotion} from '@/components/public-motion';
 import {LanguageSelector, SiteNavigation} from '@/components/site-navigation';
 import {publicPages, publicRoutes} from '@/data/routes';
-import {restoreTheme} from '@/data/viewfinder';
+import {restoreTheme, viewfinder} from '@/data/viewfinder';
 import {getPublicStudio} from '@/server/db/content';
 import {Link} from '@/i18n/navigation';
 import {routing} from '@/i18n/routing';
 import '../globals.css';
 import './studio.css';
+import './hud.css';
 
 export async function generateMetadata(): Promise<Metadata> {
   const studio = await getPublicStudio();
@@ -41,12 +43,17 @@ export default async function LocaleLayout({
         <a className="skip-link" href="#main">{t('ui.skip')}</a>
         <NextIntlClientProvider>
           <PublicMotion />
-          <SiteNavigation brand={studio.name} />
+          <SiteNavigation brand={studio.name} contactLabel={t('ui.contact')} />
+          <aside className="hud-rail" aria-hidden="true">
+            <span className="hud-calibration" />
+            <span>{t('studio.videoProduction')} · {t('hud.city')} · {viewfinder.edition}</span>
+            <span>{viewfinder.version}</span>
+          </aside>
           <main id="main" tabIndex={-1} className="flex flex-1 flex-col">{children}</main>
           <footer className="studio-footer">
             <div className="studio-container studio-footer-inner">
               <div>
-                <Link href="/" className="studio-brand">{studio.name}</Link>
+                <Link href="/" className="studio-brand"><span className="hud-brand-mark" aria-hidden="true" />{studio.name}</Link>
                 <p>{t('ui.footer')}</p>
               </div>
               <nav aria-label={t('ui.footerNavigation')} className="studio-footer-links">
@@ -61,6 +68,7 @@ export default async function LocaleLayout({
               </div>
             </div>
           </footer>
+          <EditTimeline />
         </NextIntlClientProvider>
       </body>
     </html>

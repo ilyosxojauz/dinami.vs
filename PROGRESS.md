@@ -118,7 +118,89 @@ Hero asset generated with the built-in ImageGen tool.
 - Passed Chromium layout and metadata checks on all 24 localized routes at 320, 390, 768, 1024, and 1440 px. Verified six live Reel destinations and covers, desktop and touch carousel controls, all nine localized package preselections, required-field validation, brief generation and clipboard, theme and locale persistence, mobile menu focus return, FAQ, Reel scrolling, reduced motion, and the default-locale and admin redirects.
 - Verified localized nested 404 pages, the favicon response, and a clean console in the final interaction checks. Production build tested on localhost.
 
+## Animated Reel covers
+
+- Rebuilt the homepage featured portfolio as one large portrait-led card and two split cards. Restyled the scrollable Reel strip and Works gallery with viewfinder corners, original CMS-selected covers, and clear Instagram link indicators. The six published Reel destinations remain direct links.
+- Added a short camera push to the homepage hero, scroll-triggered card entrances, and cover zoom on hover and keyboard focus. The layout applies across Uzbek, Russian, and English, with touch scrolling and reduced-motion handling.
+
+### Verification
+
+- Passed `npm run typecheck`, `npm run lint`, `npm run build`, `npm run prototype:build`, and `git diff --check`.
+- Verified production responses for all 24 localized routes. Chromium checks covered Home and Works in all three locales at 320, 390, 768, 1024, and 1440 px, six exact Instagram destinations, card entrances, zoom, keyboard focus, arrow controls, native touch scrolling, and reduced motion. Inspected desktop and mobile portfolio screenshots.
+- The sandbox blocked the initial headless Chrome launch with `spawn EPERM`. The approved browser run passed. The external design reference was unavailable in this session.
+
+## Text-free featured Reels
+
+- Gave portfolio covers a thicker frame with a recessed image area. Changed the homepage featured section to three cover-only links, with a tall 9:16 first card and two smaller cards beside it on desktop or below it on mobile. The full featured images stay visible through keyboard focus and pointer hover. Accessible link names identify each Reel and its Instagram destination.
+- Passed `npm run typecheck`, `npm run lint`, `npm run build`, `npm run prototype:build`, and `git diff --check`. Verified all 24 localized public routes over HTTP. Chrome confirmed the text-free featured layout, full cover fit, thick frames, link names, and responsive card placement at 320, 390, 768, 1024, and 1440 px in all three languages. Also verified Reel destinations, keyboard focus, reduced motion, arrow controls, and touch scrolling.
+
+## Featured 3D Reel carousel
+
+- Replaced the fixed featured layout with a rotating carousel. The selected portrait cover moves to the center, and the two previews angle away on either side. Added film perforations and a cobalt backdrop. The central 9:16 cover shows the full image and opens the original Reel. Featured cards have no visible captions.
+- Added arrow buttons, position controls, side-cover selection, keyboard navigation, and horizontal touch swipes. Carousel movement respects reduced-motion preferences.
+- Passed `npm run typecheck`, `npm run lint`, `npm run build`, `npm run prototype:build`, and `git diff --check`. Verified all 24 public routes over HTTP and localized Home and Works layouts at 320, 390, 768, 1024, and 1440 px. Chromium verified rotation, wraparound, focus transfer, selection controls, the active Reel destination, touch swipes, and reduced motion. Inspected desktop and mobile screenshots.
+
+## Scroll-linked homepage camera
+
+- Added a foreground camera that moves from the position of the camera in the original photograph, grows, and comes forward as the visitor scrolls. The foreground returns to the photograph on reverse scroll. The opening stays stationary for the short reveal and resumes normal scrolling afterward. Reduced-motion mode shows the original photograph alone.
+- Replaced the large cobalt portfolio backgrounds and blue-tinted frames with graphite and paper tones. Kept cobalt accents on designated controls. Preserved the original photograph and the portfolio media. The cutout in `public/visuals/hero-camera.webp` was made with built-in ImageGen using the homepage photo as the edit target, then encoded as a 69 KB transparent WebP.
+- Passed `npm run typecheck`, `npm run lint`, `npm run build`, `npm run prototype:build`, and `git diff --check`. Verified 24 localized public routes and the WebP response. Chromium checked the camera reveal in three languages at five screen sizes, including scroll progress, reverse scroll, the end of the stationary phase, reduced-motion changes, and the homepage portfolio link. Inspected desktop and mobile renderings.
+
+Built-in ImageGen prompt
+
+> Use case: background-extraction. Edit target: the attached original black-and-white DINAMI.VS hero photograph. Create a clean transparent cutout of ONLY the mirrorless camera and lens held in the lower-right of the source photo. Match that exact three-quarter front view, compact body and viewfinder hump, and the long round lens projecting toward the viewer and to the right of the body. Preserve grayscale, low-key soft studio lighting, dark matte body and subtle silver highlights on the lens rim, with enough detail in shadows for a near-black website background. Remove the person, hands, jacket, and all background, and naturally reconstruct the grip and small parts hidden by the hands. Show the entire isolated camera and lens with a small even transparent margin, wide landscape composition. Genuine alpha transparency. No added text, typography, border, illustration, colored lighting, studio floor, reflections outside the silhouette, props, or cast shadow.
+
+## Homepage photo framing restored
+
+- Restored the foreground camera reveal and kept the original background photograph at a fixed scale while it fades. The camera layer still moves forward with scroll and returns on reverse scroll.
+- Passed `npm run typecheck`, `npm run lint`, `npm run build`, `npm run prototype:build`, and `git diff --check`. Verified all 24 localized public routes and tested the opening, midpoint, and end of the camera motion in Chromium at five viewport sizes and in all three languages. The background photo kept the same dimensions and position through the effect. Reduced-motion switching, the portfolio link, and the carousel also passed.
+
+## Below-hero camera transition
+
+- Moved the animated camera to a separate stage after the homepage opening. The hero scrolls in normal document flow and keeps the original photograph at its original framing and opacity. The camera enters the stage on the right, descends, crosses to the lower left, and fades before the studio statistics. The decorative stage is skipped when reduced motion is enabled.
+- Passed `npm run typecheck`, `npm run lint`, `npm run build`, `npm run prototype:build`, and `git diff --check`. Verified all 24 localized routes over HTTP. Chromium checked the right and lower-left positions, reverse scrolling, unchanged hero framing, reduced motion, homepage navigation, and the Reel carousel at five screen sizes across three locales. Inspected desktop and mobile screenshots of the camera path.
+
+## Camera handoff into featured work
+
+- The foreground camera appears over the original homepage photograph and stays on the right during the initial scroll. As the featured section approaches, the camera arcs downward with perspective tilt and a masked highlight sweep, then settles to the left of the three-Reel carousel. On narrow screens it settles above the carousel. Reduced-motion mode shows the camera in its final position.
+- Removed the carousel panel background and kept the film frames and controls. Moved the homepage statistics below the featured work so the camera can travel directly from the opening to the portfolio.
+- Passed `npm run typecheck`, `npm run lint`, `npm run build`, `npm run prototype:build`, and `git diff --check`. Verified all 24 localized routes in the production preview. Chromium verified foreground layering, delayed descent, perspective and highlight motion, transparent portfolio layout, settled position, reverse scrolling, reduced motion, and carousel navigation in all three languages at five screen widths.
+
+## Compact viewfinder and camera handoff
+
+- Restyled the public pages with charcoal, cobalt, and off-white HUD controls, compact type, and a split homepage viewfinder. Added a live Tashkent clock, a fixed ruler rail, and a seven-marker timeline with keyboard scrubbing and a scroll-synced timecode.
+- Reused the existing foreground camera cutout. It starts in the viewfinder, moves forward, and tilts into its resting position alongside the selected Reel cards on desktop and above them on mobile. The path reverses on upward scroll. Reduced-motion mode keeps the camera in the viewfinder and skips the handoff.
+- Moved the homepage statistics to a single compact row and kept the studio and team section. Applied the 9:16 treatment to the selected, gallery, and strip cards and kept their direct Instagram links and CMS covers. Reel counts use published portfolio data. Per-Reel running times are unavailable in the existing content, so the slate shows a placeholder.
+- Preserved the three locales, standalone routes, package preselection, contact form, CMS content, and the original media and prototype.
+
+### Verification
+
+- Passed `npm run typecheck`, `npm run lint`, `npm run build`, and `npm run prototype:build`. Production HTTP checks covered all 24 localized pages, the default redirect and 404, the compiled HUD styles, section anchors, canonical Reel links, approved prices, and the camera asset.
+- Exercised camera positioning, tilt, highlight, resizing, reverse scroll, and cleanup in five simulated viewport geometries. Headless Chromium could not start under the current Windows sandbox permissions, so browser rendering and live interaction checks remain unverified.
+
+## Viewfinder and portfolio refinement
+
+- Reintroduced the original grayscale studio portrait inside the live viewfinder. The photo, reticle, emblem, and camera share the monitor with separate telemetry strips. Tightened the hero composition, gave the cobalt headline an off-white background for readability, and aligned standalone page headings and process cards with the HUD.
+- Reused the existing rotating Reel carousel for the three selected works, with portrait covers, clip slates, a central play target, and a framed landing area for the camera. Fixed focus transfer when selecting a side preview or navigating the track by keyboard. Retained direct Instagram links, touch swipes, the full Reel strip, and the Works gallery.
+- Recomputed camera geometry on viewport changes. Cached timeline section measurements between layout changes and included FAQ in the current-section readout while keeping the seven navigation markers.
+- Passed typecheck, lint, production build, prototype build, and diff checks. Production HTTP checks covered all 24 localized routes, the optimized portrait, selected carousel markup, Reel URLs, approved prices, and the HUD stylesheet. Temporary component checks covered carousel selection, wraparound, focus, and swipe suppression. Geometry checks covered the camera handoff and reverse scroll across five simulated viewports.
+- Headless Chromium continued to fail on Windows IPC permissions, including with the Chromium for Testing binary. Live visual and touch interaction checks remain unverified.
+
+## 3D typography and Reel motion
+
+- Added layered title faces, perspective reveals for headings and panels, and pointer tilt for the hero title and viewfinder emblem. The text stays in the document once and retains the existing responsive sizing.
+- Added separate backing plates, cover reflections, and raised play controls to Reel cards. The featured carousel now moves its cards along the depth axis. Selecting the active Reel still opens the existing Instagram destination.
+- Intensified the camera handoff with forward movement during its arc. A shared pointer handler updates tilt and light at most once per animation frame and clears the effect on scroll, pointer exit, navigation, or a switch to reduced motion. Touch input continues to use the carousel swipe controls.
+- Passed typecheck, lint, production build, prototype build, and diff checks. Production HTTP checks covered all 24 localized routes, Reel links, prices, the portrait, and the compiled 3D styles. Simulations covered carousel wraparound and focus, camera geometry in five viewports, pointer tilt and lighting, and reduced-motion cleanup.
+- Playwright could not launch Chromium in the Windows sandbox (`spawn EPERM`). Live visual checks remain unverified.
+
+## Portrait-free viewfinder and stationary camera
+
+- Removed the studio portrait from the homepage viewfinder and rebuilt the background with a cobalt glow, technical grid, and focus reticle. Preserved the original image asset on disk.
+- Removed the scroll-linked camera flight and its landing bay. The camera stays inside the viewfinder and sharpens once with a short focus effect. Reduced-motion mode displays the camera fully focused from the start.
+- Centered the existing 3D carousel in the selected-work section and preserved the Reel covers, Instagram destinations, and keyboard and touch controls.
+- Passed typecheck, lint, production build, prototype build, and diff checks. Production HTTP checks covered all 24 localized routes, the absence of the portrait and old camera markup, the focus animation styles, the camera asset, and Reel links. The simulated carousel and pointer checks passed. Live browser rendering remains unverified in this Windows sandbox.
+
 ## Later phases
 
 - Production still requires PostgreSQL repositories, migrations, persistent object storage for images, and hosting configuration.
-- The floating 3D Reels gallery and any further lightweight 3D interactions remain in later phases.

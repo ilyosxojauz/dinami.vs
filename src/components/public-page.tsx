@@ -1,9 +1,10 @@
 import Image from 'next/image';
-import {Aperture, ArrowDown, ArrowRight, ArrowUpRight, Check, Plus} from 'lucide-react';
+import {Aperture, ArrowRight, ArrowUpRight, Check, Clapperboard, Lightbulb, Plus, Send} from 'lucide-react';
 import {getLocale, getTranslations} from 'next-intl/server';
 import type {CSSProperties, ReactNode} from 'react';
 import type {FaqId} from '@/data/faq';
 import {publicRoutes, type PublicPage} from '@/data/routes';
+import {viewfinder} from '@/data/viewfinder';
 import {Link} from '@/i18n/navigation';
 import type {Locale} from '@/i18n/locales';
 import {messages} from '@/i18n/messages';
@@ -11,6 +12,7 @@ import {getPublicStudio, type PublicPrice, type PublicStudio} from '@/server/db/
 import {PricingCarousel} from './pricing-carousel';
 import {ProjectBrief} from './project-brief';
 import {ReelViewer} from './reel-viewer';
+import {ViewfinderEmblem} from './viewfinder-emblem';
 
 type Translator = Awaited<ReturnType<typeof getTranslations<never>>>;
 type StudioProps = {t: Translator; studio: PublicStudio; locale: Locale};
@@ -21,7 +23,11 @@ const usd = new Intl.NumberFormat('en-US', {
 const tiers: Record<number, 'tierStart' | 'tierGrowth' | 'tierScale' | undefined> = {
   1: 'tierStart', 3: 'tierGrowth', 10: 'tierScale'
 };
-const stepLabels = {ideas: 'stepOne', shooting: 'stepTwo', editing: 'stepThree'} as const;
+const productionSteps = {
+  ideas: {label: 'idea', icon: Lightbulb},
+  shooting: {label: 'shoot', icon: Aperture},
+  editing: {label: 'edit', icon: Clapperboard}
+} as const;
 
 function offerName(t: Translator, offer: PublicPrice) {
   return offer.name || (offer.kind === 'video' ? t('ui.video', {count: offer.quantity}) : t('ui.instagramAd'));
@@ -38,15 +44,16 @@ function Action({page, children, secondary = false}: {page: PublicPage; children
   </Link>;
 }
 
-function Section({id, title, intro, aside, className = '', children}: {
-  id: string; title: string; intro?: string; aside?: ReactNode; className?: string; children: ReactNode;
+function Section({id, tag, title, intro, aside, className = '', children}: {
+  id: string; tag?: string; title: string; intro?: string; aside?: ReactNode; className?: string; children: ReactNode;
 }) {
   return (
     <section id={id} className={`studio-section ${className}`} aria-labelledby={`title-${id}`}>
       <div className="studio-container">
-        <header className="studio-section-heading" data-reveal>
+        <header className="studio-section-heading">
           <div>
-            <h2 id={`title-${id}`}>{title}</h2>
+            {tag && <span className="hud-eyebrow">{tag}</span>}
+            <h2 id={`title-${id}`} data-depth-reveal="heading">{title}</h2>
             {intro && <p>{intro}</p>}
           </div>
           {aside}
@@ -60,13 +67,13 @@ function Section({id, title, intro, aside, className = '', children}: {
 function StudioMetrics({t, studio}: StudioProps) {
   const metrics = [
     {value: studio.experienceYears, label: t('ui.experience')},
-    {value: `${studio.brandsServed.minimum}${studio.brandsServed.more ? '+' : ''}`, label: t('ui.brands')},
+    {value: brandCount(studio), label: t('viewfinder.brands')},
     {value: studio.team.total, label: t('ui.team')}
   ];
   return (
     <dl className="studio-metrics">
-      {metrics.map(({value, label}, index) => (
-        <div key={label} data-reveal style={{'--reveal-delay': `${index * 65}ms`} as CSSProperties}>
+      {metrics.map(({value, label}) => (
+        <div key={label}>
           <dt>{label}</dt><dd>{value}</dd>
         </div>
       ))}
@@ -74,26 +81,53 @@ function StudioMetrics({t, studio}: StudioProps) {
   );
 }
 
-function Hero({t, locale}: StudioProps) {
+function brandCount(studio: PublicStudio) {
+  return `${studio.brandsServed.minimum}${studio.brandsServed.more ? '+' : ''}`;
+}
+
+function Hero(props: StudioProps) {
+  const {t, studio, locale} = props;
   const title = t('ui.homeTitle');
   const label = t('ui.production');
   return (
     <section className="studio-hero" id="start" aria-labelledby="home-title">
-      <div className="studio-hero-media">
-        <Image src="/image.png" alt="" fill unoptimized preload />
-      </div>
       <div className="studio-container studio-hero-inner">
-        <div className="studio-hero-copy">
-          {label !== messages[locale].ui.production && <p className="studio-hero-label">{label}</p>}
-          <h1 id="home-title">{title !== messages[locale].ui.homeTitle ? title : <>
-            <span>{t('hud.heroLead')}</span>
-            <span>{t('hud.heroMiddle')}</span>
-            <span>{t('hud.heroEnd')}</span>
+        <div className="studio-hero-copy" data-depth-surface="title">
+          <p className="hud-eyebrow"><span aria-hidden="true">— /01</span> · {label === messages[locale].ui.production
+            ? t('studio.videoProduction') : label} · {t('hud.city')}</p>
+          <h1 id="home-title">{title !== messages[locale].ui.homeTitle ? <span className="hud-title-lead">{title}</span> : <>
+            <span className="hud-title-lead">{t('viewfinder.heroLead')}</span>
+            <span className="hud-title-middle">{t('viewfinder.heroMiddle')}</span>
+            <span className="hud-title-accent">{t('viewfinder.heroEnd')}</span>
           </>}</h1>
-          <p>{t('ui.summary')}</p>
+          <p className="hud-hero-formats">&gt; {t('viewfinder.formats')}</p>
+          <p className="hud-hero-summary">{t('ui.summary')}</p>
           <div className="hud-button-row">
-            <a className="hud-button" href="#work">{t('ui.viewWorks')} <ArrowDown size={17} aria-hidden="true" /></a>
-            <a className="hud-button hud-button--secondary" href="#brief">{t('studio.contactButton')} <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a className="hud-button" href="#work">{t('viewfinder.explore')} <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <a className="hud-button hud-button--secondary" href="#brief">{t('ui.contact')} <ArrowRight size={15} aria-hidden="true" /></a>
+          </div>
+          <StudioMetrics {...props} />
+          <span className="hud-barcode" aria-hidden="true" />
+        </div>
+        <div className="hud-hero-monitor">
+          <div className="hud-monitor-meta">
+            <div><span className="hud-record"><i aria-hidden="true" />REC</span><span>&gt; {t('viewfinder.rendering')}… 100%</span></div>
+            <div><span>{viewfinder.coordinates.join(' / ')}</span><span>{t('hud.city')}</span></div>
+          </div>
+          <div className="hud-camera-field">
+            <ViewfinderEmblem brand={studio.name} />
+            <div className="hud-camera-subject" aria-hidden="true">
+              <Image src="/visuals/hero-camera.webp" alt="" width={1200} height={800} unoptimized preload />
+            </div>
+            <span className="hud-camera-focus-frame" aria-hidden="true" />
+          </div>
+          <div className="hud-monitor-meta hud-monitor-meta--bottom">
+            <span className="hud-monitor-formats">{viewfinder.formats.join(' / ')}</span>
+            <div>
+              <span>Reels_ {String(studio.portfolio.length).padStart(2, '0')}</span>
+              <span>{t('viewfinder.brands')}_ {brandCount(studio)}</span>
+              <span>{t('viewfinder.status')}_ <b>{t('viewfinder.open')}</b></span>
+            </div>
           </div>
         </div>
       </div>
@@ -105,14 +139,8 @@ function Marquee({t, studio}: StudioProps) {
   const labels = [...studio.services.map(service => service.title), t('studio.videoProduction')];
   return (
     <div className="studio-marquee" aria-hidden="true">
-      <div className="studio-marquee-track">
-        {[0, 1].map(group => (
-          <div className="studio-marquee-group" key={group}>
-            {[0, 1, 2].map(repeat => labels.map((label, index) => (
-              <span key={`${repeat}-${index}`}>{label}<b>/</b></span>
-            )))}
-          </div>
-        ))}
+      <div className="studio-container studio-marquee-group">
+        {labels.map((label, index) => <span key={index}>{label}</span>)}
       </div>
     </div>
   );
@@ -164,17 +192,21 @@ function Pricing({t, studio}: StudioProps) {
 function Process({t, studio, locale}: StudioProps) {
   const stages = studio.productionStages.map(stage => {
     const name = t(`stages.${stage}.title`);
+    const {label, icon} = productionSteps[stage];
     return {
-      id: stage, name: name === messages[locale].stages[stage].title ? t(`hud.${stepLabels[stage]}`) : name,
+      id: stage, icon, name: name === messages[locale].stages[stage].title ? t(`viewfinder.${label}`) : name,
       description: t(`stages.${stage}.description`)
     };
   });
   return (
     <ol className="studio-process">
-      {[...stages, {id: 'delivery', name: t('hud.stepFour'), description: t('hud.delivery')}]
-        .map(({id, name, description}, index) => (
-          <li key={id} data-reveal style={{'--reveal-delay': `${index * 65}ms`} as CSSProperties}>
-            <span>{String(index + 1).padStart(2, '0')}</span>
+      {[...stages, {id: 'delivery', icon: Send, name: t('hud.stepFour'), description: t('hud.delivery')}]
+        .map(({id, name, description, icon: Icon}, index) => (
+          <li key={id} data-depth-reveal="panel" style={{'--reveal-delay': `${index * 55}ms`} as CSSProperties}>
+            <div className="hud-process-index">
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
+            </div>
             <h3>{name}</h3><p>{description}</p>
           </li>
         ))}
@@ -289,10 +321,10 @@ function About(props: StudioProps & {home?: boolean}) {
   ];
   return (
     <div className="studio-about">
-      <div className="studio-about-panel" data-reveal>
+      {!home && <div className="studio-about-panel" data-reveal>
         <p>{studio.name}</p>
         <StudioMetrics {...props} />
-      </div>
+      </div>}
       <div className="studio-about-copy" data-reveal>
         <h2>{t('ui.teamTitle')}</h2>
         <ul>
@@ -307,37 +339,39 @@ function About(props: StudioProps & {home?: boolean}) {
 
 function Home(props: StudioProps) {
   const {t, studio} = props;
+  const hasReels = studio.portfolio.length > 0;
   return (
     <>
       <Hero {...props} />
-      <section className="studio-trust" aria-label={t('nav.about')}>
-        <div className="studio-container"><StudioMetrics {...props} /></div>
-      </section>
       <Section id="work" title={t('ui.featured')}
-        aside={<Action page="works" secondary>{t('ui.allWorks')}</Action>}>
-        <ReelViewer reels={studio.portfolio.slice(0, 3)} layout="featured" />
+        aside={hasReels && <div className="hud-work-note"><p>{t('viewfinder.workNote')}</p></div>}>
+        <div className="studio-featured-layout">
+          <ReelViewer reels={studio.portfolio.slice(0, 3)} layout="featured" />
+        </div>
+        <div className="studio-page-action"><Action page="works" secondary>{t('ui.allWorks')}</Action></div>
       </Section>
       <Section id="reels" title={t('studio.reelsTitle')} className="studio-section-reels">
         <ReelViewer reels={studio.portfolio} />
       </Section>
       <Marquee {...props} />
-      <Section id="services" title={t('nav.services')} intro={t('pages.services.intro')}
+      <Section id="services" tag={`/02 ${t('nav.services')}`} title={t('nav.services')} intro={t('pages.services.intro')}
         aside={<Action page="services" secondary>{t('ui.viewServices')}</Action>}>
         <Services {...props} />
       </Section>
       <Section id="pricing" title={t('hud.packages')} className="studio-section-alt">
         <Pricing {...props} />
       </Section>
-      <Section id="process" title={t('studio.processTitle')}><Process {...props} /></Section>
+      <Section id="process" tag={`/03 ${t('nav.process')}`} title={t('viewfinder.process')}
+        aside={<Action page="process" secondary>{t('ui.viewProcess')}</Action>}><Process {...props} /></Section>
       <Section id="studio" title={t('nav.about')} intro={t('pages.about.intro')} className="studio-section-alt">
         <About {...props} home />
       </Section>
       <Section id="faq" title={t('pages.faq.title')}><Faq {...props} /></Section>
       <section className="studio-contact-cta" id="brief" aria-labelledby="brief-title">
-        <div className="studio-container" data-reveal>
-          <h2 id="brief-title">{t('ui.projectTitle')}</h2>
+        <div className="studio-container">
+          <h2 id="brief-title" data-depth-reveal="heading">{t('ui.projectTitle')}</h2>
           <div className="hud-button-row">
-            <Action page="contact">{t('ui.contact')}</Action>
+            <Link href="/contact" className="hud-button">{t('ui.contact')} <ArrowRight size={16} aria-hidden="true" /></Link>
             <Instagram {...props} button>Instagram</Instagram>
           </div>
         </div>
@@ -371,7 +405,7 @@ export async function PublicPageView({page, selectedOffer}: {page: PublicPage; s
     <section className="studio-section studio-page" aria-labelledby="page-title">
       <div className="studio-container">
         <header className="studio-page-heading">
-          <h1 id="page-title">{t(`pages.${page}.title`)}</h1>
+          <h1 id="page-title" data-depth-reveal="heading">{t(`pages.${page}.title`)}</h1>
           <p>{page === 'works' && intro === messages[locale].pages.works.intro
             ? t('studio.worksIntro')
             : page === 'process' && intro === messages[locale].pages.process.intro

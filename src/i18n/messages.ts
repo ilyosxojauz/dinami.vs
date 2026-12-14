@@ -3,6 +3,13 @@ import type {ProductionStage} from '@/data/site';
 import type {Locale} from './locales';
 
 const en = {
+  viewfinder: {
+    heroLead: "From idea", heroMiddle: "To the final", heroEnd: "Edit",
+    formats: "Reels · YouTube · Personal branding · Ads", explore: "Explore our work",
+    brands: "Brands", status: "Status", open: "Open", rendering: "Rendering", durationUnknown: "Duration unavailable",
+    workNote: "Select a clip to watch it in full. Every video was shot and edited by the DINAMI.VS team.",
+    process: "From idea to final edit", idea: "Concept", shoot: "Shooting", edit: "Editing"
+  },
   studio: {
     contactButton: "Contact",
     reelsTitle: "In Reel format",
@@ -187,6 +194,13 @@ type Messages = typeof en & {
 };
 
 const uz = {
+  viewfinder: {
+    heroLead: "G‘oyadan", heroMiddle: "Yakuniy", heroEnd: "Montajgacha",
+    formats: "Roliklar · YouTube · Shaxsiy brend · Reklama", explore: "Ishlarimizni ko‘ring",
+    brands: "Brendlar", status: "Holati", open: "Ochiq", rendering: "Rendering", durationUnknown: "Davomiyligi ko‘rsatilmagan",
+    workNote: "To‘liq ko‘rish uchun klipni bosing. Barcha videolar DINAMI.VS jamoasi tomonidan suratga olingan va montaj qilingan.",
+    process: "G‘oyadan yakuniy montajgacha", idea: "G‘oya", shoot: "Suratga olish", edit: "Montaj"
+  },
   studio: {
     contactButton: "Bog‘lanish",
     reelsTitle: "Reels formatida",
@@ -365,6 +379,13 @@ const uz = {
 } satisfies Messages;
 
 const ru = {
+  viewfinder: {
+    heroLead: "От идеи", heroMiddle: "До финального", heroEnd: "Монтажа",
+    formats: "Ролики · YouTube · Личный бренд · Реклама", explore: "Смотреть работы",
+    brands: "Бренды", status: "Статус", open: "Открыто", rendering: "Рендеринг", durationUnknown: "Длительность не указана",
+    workNote: "Выберите ролик, чтобы посмотреть его целиком. Все видео сняты и смонтированы командой DINAMI.VS.",
+    process: "От идеи до финального монтажа", idea: "Идея", shoot: "Съёмка", edit: "Монтаж"
+  },
   studio: {
     contactButton: "Связаться",
     reelsTitle: "В формате Reels",
